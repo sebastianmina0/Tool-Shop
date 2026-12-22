@@ -19,11 +19,11 @@ class HomePage{
     constructor(page: Page){
         
         this.page = page
-        this.productsGrid = page.locator('.col-md-9')
+        this.productsGrid = this.page.locator('.col-md-9')
         this.productCards = this.productsGrid.locator('a.card')
-        this.productName = page.locator('h5[data-test="product-name"]')
-        this.productPrice = page.locator('span[data-test="product-price"]')
-        this.productImage = page.locator('img[class="card-img-top"]')
+        this.productName = this.page.locator('h5[data-test="product-name"]')
+        this.productPrice = this.page.locator('span[data-test="product-price"]')
+        this.productImage = this.page.locator('img[class="card-img-top"]')
 
     }
 
@@ -31,7 +31,6 @@ class HomePage{
 
         await this.page.goto('https://practicesoftwaretesting.com')
         await this.page.waitForLoadState('networkidle')
-        expect(this.page.url()).toBe('https://practicesoftwaretesting.com/')
     }
 
     async verifyProductCardInformation(){

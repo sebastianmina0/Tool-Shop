@@ -11,14 +11,14 @@ let homePage: any
  *
  * @test {Sprint 1 - Test Cases}
  */
-test.describe('Sprint 1 - Test Cases', () => {
+test.describe('Sprint 1 - Test Cases - Product Overview', () => {
 
     /**
      * Before All Hook
      * This hook runs before all test cases in the suite.
      * It initializes the POManager and navigates to the home page.
      */
-    test.beforeAll(async ({ browser }) => {
+    test.beforeEach(async ({ browser }) => {
 
     const context = await browser.newContext()
     const page = await context.newPage()
@@ -76,7 +76,7 @@ test.describe('Sprint 1 - Test Cases', () => {
      * This hook runs after all test cases in the suite.
      * It closes the browser page.
      */
-    test.afterAll(async () => {
+    test.afterEach(async () => {
 
         await homePage.page.close()
     } )
