@@ -5,13 +5,13 @@ let pom: POManager
 let homePage: any
 
 /**
- * Sprint 1 - Test Cases
- * This test suite contains test cases for Sprint 1 of the project.
+ * Product Overview
+ * This test suite contains test cases for Product Overview of the project.
  * It verifies the functionality of the home page and product cards.
  *
- * @test {Sprint 1 - Test Cases}
+ * @test Product Overview
  */
-test.describe('Sprint 1 - Test Cases - Product Overview', () => {
+test.describe('Product Overview', () => {
 
     /**
      * Before All Hook

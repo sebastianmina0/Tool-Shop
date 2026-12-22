@@ -6,8 +6,20 @@ let homePage: any
 let productDetailPage: any
 let name: string
 
-test.describe('Sprint 1 - Test Cases - Product Detail', () => {
+/**
+ * Product Detail
+ * This test suite contains test cases for Product Detail of the project.
+ * It verifies the product detail page, its information, and related products.
+ *
+ * @test Product Detail
+ */
+test.describe('Product Detail', () => {
 
+    /**
+     * Before All Hook
+     * This hook runs before all test cases in the suite.
+     * It navigates to the home page, selects a product, and opens its detail page.
+     */
     test.beforeAll(async ({ browser }) => {
     
     const context = await browser.newContext()
@@ -25,12 +37,20 @@ test.describe('Sprint 1 - Test Cases - Product Detail', () => {
 
     })
 
+    /**
+     * AC1 – Product detail page is displayed
+     * Verifies that the detail page displays the name of the selected product.
+     */
     test('AC1 – Product detail page is displayed', async () => {
 
         await expect(productDetailPage.getProductName()).toHaveText(name);
 
     })
 
+    /**
+     * AC2 – Product information shown
+     * Verifies that the product image, name, price, description, category, and brand are visible.
+     */
     test('AC2 – Product information shown', async () => {
 
         await expect(productDetailPage.getProductName()).toBeVisible()
@@ -41,6 +61,10 @@ test.describe('Sprint 1 - Test Cases - Product Detail', () => {
         await expect(productDetailPage.getBrandBadge()).toBeVisible()
     })
 
+    /**
+     * AC3 – Related products
+     * Verifies the information displayed for related products.
+     */
     test('AC3 – Related products', async () => {
 
         await productDetailPage.verifyRelatedProductsInformation()

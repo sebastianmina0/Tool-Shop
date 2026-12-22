@@ -1,6 +1,12 @@
 import { Page, Locator, expect } from "@playwright/test";
 
-
+/**
+ * ProductDetailPage class represents the product detail page of the application.
+ * It provides methods to interact with the elements on the product detail page.
+ *
+ * @class ProductDetailPage
+ * @constructor
+ */
 class ProductDetailPage{
 
     page: Page
@@ -12,6 +18,11 @@ class ProductDetailPage{
     brandBadge: Locator
     relatedProducts: Locator
     
+    /**
+     * Creates an instance of ProductDetailPage.
+     * Initializes the locators for the elements on the product detail page using the provided Page object.
+     * @param page 
+     */
     constructor(page: Page){
         
         this.page = page
@@ -26,6 +37,11 @@ class ProductDetailPage{
 
     }
 
+    /**
+     * Verifies the information of related products on the product detail page.
+     * It checks the visibility of each related product card, clicks on each card, and verifies that the product name matches the expected name.
+     * After verifying each related product, it navigates back to the initial URL and scrolls to the next related product card.
+     */
     async verifyRelatedProductsInformation(){
 
         await expect(this.relatedProducts.first()).toBeVisible();
@@ -48,30 +64,58 @@ class ProductDetailPage{
         }
     }
 
+    /**
+     * Returns the locator for the product name element on the product detail page.
+     * @returns 
+     */
     getProductName(): Locator {
         return this.productName
     }
 
+    /**
+     * Returns the locator for the product price element on the product detail page.
+     * @returns 
+     */
     getProductPrice(): Locator {
         return this.productPrice
     }
 
+    /**
+     * Returns the locator for the product image element on the product detail page.
+     * @returns 
+     */
     getProductImage(): Locator {
         return this.productImage
     }
 
+    /**
+     * Returns the locator for the product description element on the product detail page.
+     * @returns 
+     */
     getProductDescription(): Locator {
         return this.productDescription
     }
 
+    /**
+     * Returns the locator for the category badge element on the product detail page.
+     * @returns 
+     */
     getCategoryBadge(): Locator {
         return this.categoryBadge
     }
 
+    /**
+     * Returns the locator for the brand badge element on the product detail page.
+     * @returns 
+     */
     getBrandBadge(): Locator {
         return this.brandBadge
     }
 
+    /**
+     * Returns the locator for the related products element on the product detail page.
+     * @returns 
+     */
     getRelatedProducts(): Locator {
         return this.relatedProducts
     }
