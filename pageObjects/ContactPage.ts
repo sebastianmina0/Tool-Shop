@@ -1,5 +1,5 @@
 import { Page, Locator } from "@playwright/test";
-import { contactData } from "../utils/contactFormData";
+import { contactData } from "../utils/ContactFormData";
 
 /**
  * ContactPage class represents the application's contact form.

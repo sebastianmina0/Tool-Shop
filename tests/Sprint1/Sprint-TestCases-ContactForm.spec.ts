@@ -1,7 +1,7 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test'
 import POManager from '../../pageObjects/POManager'
-import { subjectNames } from '../../utils/contactFormData';
-import { faker } from '@faker-js/faker';
+import { subjectNames } from '../../utils/ContactFormData'
+import { faker } from '@faker-js/faker'
 
 let pom: POManager
 let homePage: any
