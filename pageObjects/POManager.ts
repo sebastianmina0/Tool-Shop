@@ -46,8 +46,11 @@ class POManger {
         return this.productDetailPage
     }
 
-    getCategoryPage(){
-
+    /**
+     * Returns the instance of the CategoryPage class.
+     * @returns CategoryPage The instance of the CategoryPage class.
+     */
+    getCategoryPage() {
         return this.categoryPage
     }
 

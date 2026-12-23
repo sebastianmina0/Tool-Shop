@@ -18,6 +18,11 @@ class HomePage{
     categoryButton: Locator
     categoriesDropdown: Locator
     
+    /**
+     * Creates an instance of HomePage.
+     * Initializes the locators for the home page using the provided Page object.
+     * @param page The Playwright Page used to access the home page.
+     */
     constructor(page: Page){
         
         this.page = page
@@ -31,12 +36,18 @@ class HomePage{
 
     }
 
+    /**
+     * Navigates to the application home page and waits for network activity to settle.
+     */
     async navigateToHomePage(){
 
         await this.page.goto('https://practicesoftwaretesting.com')
         await this.page.waitForLoadState('networkidle')
     }
 
+    /**
+     * Verifies that each product card displays its name, price, and image.
+     */
     async verifyProductCardInformation(){
 
         const cards = await this.productCards.all()
@@ -56,6 +67,10 @@ class HomePage{
 
     }
 
+    /**
+     * Opens the Categories menu and selects the item matching the supplied name.
+     * @param categoryName The visible name of the category to select.
+     */
     async clickCategories(categoryName: string){
 
         await this.categoryButton.click()

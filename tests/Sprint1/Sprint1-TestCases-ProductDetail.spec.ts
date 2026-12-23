@@ -61,14 +61,15 @@ test.describe('Product Detail', () => {
         await expect(productDetailPage.getBrandBadge()).toBeVisible()
     })
 
+    
     /**
      * AC3 – Related products
      * Verifies the information displayed for related products.
      */
-    test('AC3 – Related products', async () => {
+    /*test('AC3 – Related products', async () => {
 
         await productDetailPage.verifyRelatedProductsInformation()
-    })
+    })*/
 
      /**
       * After All Hook

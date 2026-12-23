@@ -40,43 +40,32 @@ class ProductDetailPage{
     /**
      * Verifies the information of related products on the product detail page.
      * It checks the visibility of each related product card, clicks on each card, and verifies that the product name matches the expected name.
-     * After verifying each related product, it navigates back to the initial URL and scrolls to the next related product card.
+     * After verifying each related product, it navigates back to the initial URL before checking the next card.
      */
-async verifyRelatedProductsInformation() {
+    async verifyRelatedProductsInformation(){
 
-    await expect(this.relatedProducts.first()).toBeVisible({ timeout: 10000 })
-    const initialURL = this.page.url()
-    const count = await this.relatedProducts.count()
+        await expect(this.relatedProducts.first()).toBeVisible();
+        const initialURL = this.page.url()
+        const count = await this.relatedProducts.count()
 
-    const relatedItems: { name: string; url: string }[] = []
-    
-    for (let i = 0; i < count; i++) {
-        const card = this.relatedProducts.nth(i)
-        const name = (await card.locator('.card-title').textContent())?.trim() ?? ''
-        const href = await card.getAttribute('href')
+        for (let i = 0; i < count; i++) {
 
-        if (href) {
-            relatedItems.push({
-                name,
-                url: new URL(href, initialURL).toString(),
-            })
+            const card = this.relatedProducts.nth(i)
+            await expect(card).toBeVisible({ timeout: 10000 })
+            const name = (await card.locator('.card-title').textContent())?.trim() ?? ''
+
+            await card.click()
+
+            await expect(this.productName).toHaveText(name, {timeout: 10000})
+
+            await this.page.goto(initialURL)
+
         }
     }
 
-    // Valida el clic real sobre la primera tarjeta relacionada
-    await this.relatedProducts.first().click()
-    await expect(this.productName).toHaveText(relatedItems[0].name, { timeout: 10000 })
-
-    // Valida el resto de productos relacionados sin recargar initialURL
-    for (let i = 1; i < relatedItems.length; i++) {
-        await this.page.goto(relatedItems[i].url)
-        await expect(this.productName).toHaveText(relatedItems[i].name, { timeout: 10000 })
-    }
-}
-
     /**
      * Returns the locator for the product name element on the product detail page.
-     * @returns 
+     * @returns Locator The locator for the product name.
      */
     getProductName(): Locator {
         return this.productName
@@ -84,7 +73,7 @@ async verifyRelatedProductsInformation() {
 
     /**
      * Returns the locator for the product price element on the product detail page.
-     * @returns 
+     * @returns Locator The locator for the product price.
      */
     getProductPrice(): Locator {
         return this.productPrice
@@ -92,7 +81,7 @@ async verifyRelatedProductsInformation() {
 
     /**
      * Returns the locator for the product image element on the product detail page.
-     * @returns 
+     * @returns Locator The locator for the product image.
      */
     getProductImage(): Locator {
         return this.productImage
@@ -100,7 +89,7 @@ async verifyRelatedProductsInformation() {
 
     /**
      * Returns the locator for the product description element on the product detail page.
-     * @returns 
+     * @returns Locator The locator for the product description.
      */
     getProductDescription(): Locator {
         return this.productDescription
@@ -108,7 +97,7 @@ async verifyRelatedProductsInformation() {
 
     /**
      * Returns the locator for the category badge element on the product detail page.
-     * @returns 
+     * @returns Locator The locator for the category badge.
      */
     getCategoryBadge(): Locator {
         return this.categoryBadge
@@ -116,7 +105,7 @@ async verifyRelatedProductsInformation() {
 
     /**
      * Returns the locator for the brand badge element on the product detail page.
-     * @returns 
+     * @returns Locator The locator for the brand badge.
      */
     getBrandBadge(): Locator {
         return this.brandBadge
@@ -124,7 +113,7 @@ async verifyRelatedProductsInformation() {
 
     /**
      * Returns the locator for the related products element on the product detail page.
-     * @returns 
+     * @returns Locator The locator for the related product cards.
      */
     getRelatedProducts(): Locator {
         return this.relatedProducts
