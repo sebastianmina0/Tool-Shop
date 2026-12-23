@@ -51,7 +51,7 @@ class ProductDetailPage{
         for (let i = 0; i < count; i++) {
 
             const card = this.relatedProducts.nth(i)
-            await expect(card).toBeVisible({ timeout: 20000 })
+            await expect(card).toBeVisible({ timeout: 10000 })
             const name = (await card.locator('.card-title').textContent())?.trim() ?? ''
 
             await card.click()
