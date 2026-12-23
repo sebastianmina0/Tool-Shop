@@ -18,7 +18,7 @@ test.describe('Product Overview', () => {
      * This hook runs before all test cases in the suite.
      * It initializes the POManager and navigates to the home page.
      */
-    test.beforeEach(async ({ browser }) => {
+    test.beforeAll(async ({ browser }) => {
 
     const context = await browser.newContext()
     const page = await context.newPage()
@@ -76,7 +76,7 @@ test.describe('Product Overview', () => {
      * This hook runs after all test cases in the suite.
      * It closes the browser page.
      */
-    test.afterEach(async () => {
+    test.afterAll(async () => {
 
         await homePage.page.close()
     } )

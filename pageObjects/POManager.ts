@@ -1,3 +1,4 @@
+import CategoryPage from "./CategoryPage"
 import HomePage from "./HomePage"
 import ProductDetailPage from "./ProductDetailPage"
 import { Page } from "@playwright/test"
@@ -14,6 +15,7 @@ class POManger {
     page: Page
     homePage: HomePage
     productDetailPage: ProductDetailPage
+    categoryPage: CategoryPage
 
     /**
      *  Creates an instance of POManger.
@@ -25,6 +27,7 @@ class POManger {
         this.page = page
         this.homePage = new HomePage(page)
         this.productDetailPage = new ProductDetailPage(page)
+        this.categoryPage = new CategoryPage(page)
     }
 
     /**
@@ -41,6 +44,11 @@ class POManger {
      */
     getProductDetailPage() {
         return this.productDetailPage
+    }
+
+    getCategoryPage(){
+
+        return this.categoryPage
     }
 
 }

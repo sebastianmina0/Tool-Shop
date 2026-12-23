@@ -15,6 +15,8 @@ class HomePage{
     productName: Locator
     productPrice: Locator
     productImage: Locator
+    categoryButton: Locator
+    categoriesDropdown: Locator
     
     constructor(page: Page){
         
@@ -24,6 +26,8 @@ class HomePage{
         this.productName = this.page.locator('h5[data-test="product-name"]')
         this.productPrice = this.page.locator('span[data-test="product-price"]')
         this.productImage = this.page.locator('img[class="card-img-top"]')
+        this.categoryButton = this.page.getByRole('button', {name: 'Categories'})
+        this.categoriesDropdown = this.page.locator('.dropdown-menu.show li')
 
     }
 
@@ -48,6 +52,24 @@ class HomePage{
             await expect(name).toBeVisible()
             await expect(price).toBeVisible()
             await expect(image).toBeVisible()
+        }
+
+    }
+
+    async clickCategories(categoryName: string){
+
+        await this.categoryButton.click()
+        await expect(this.categoriesDropdown.first()).toBeVisible()
+
+        const allCategoryNames = await this.categoriesDropdown.allTextContents()
+        const count = await this.categoriesDropdown.count()
+
+        for(let i = 0; i < count; i++){
+
+            if(allCategoryNames[i].trim() === categoryName){
+                await this.categoriesDropdown.nth(i).click()
+                break
+            }
         }
 
     }

@@ -59,7 +59,6 @@ class ProductDetailPage{
             await expect(this.productName).toHaveText(name, {timeout: 10000})
 
             await this.page.goto(initialURL)
-            await this.relatedProducts.nth(i).scrollIntoViewIfNeeded()
             
         }
     }
