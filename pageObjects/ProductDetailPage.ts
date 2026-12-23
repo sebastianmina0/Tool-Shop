@@ -21,7 +21,7 @@ class ProductDetailPage{
     /**
      * Creates an instance of ProductDetailPage.
      * Initializes the locators for the elements on the product detail page using the provided Page object.
-     * @param page 
+     * @param page The Playwright Page used to access the product detail page.
      */
     constructor(page: Page){
         

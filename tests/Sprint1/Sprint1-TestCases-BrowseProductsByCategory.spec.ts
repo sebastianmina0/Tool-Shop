@@ -71,5 +71,15 @@ test.describe('Browse Products by Category', () => {
 
     })
 
+     /**
+      * After All Hook
+      * This hook runs after all test cases in the suite.
+      * It closes the browser page.
+      */
+     test.afterAll(async () => {
+ 
+         await homePage.page.close()
+     } )
+
 
 })

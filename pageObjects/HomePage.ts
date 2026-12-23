@@ -17,6 +17,7 @@ class HomePage{
     productImage: Locator
     categoryButton: Locator
     categoriesDropdown: Locator
+    contactButton: Locator
     
     /**
      * Creates an instance of HomePage.
@@ -33,6 +34,7 @@ class HomePage{
         this.productImage = this.page.locator('img[class="card-img-top"]')
         this.categoryButton = this.page.getByRole('button', {name: 'Categories'})
         this.categoriesDropdown = this.page.locator('.dropdown-menu.show li')
+        this.contactButton = this.page.getByRole('link', {name: 'Contact'})
 
     }
 
@@ -86,6 +88,15 @@ class HomePage{
                 break
             }
         }
+
+    }
+
+    /**
+     * Clicks the Contact link to navigate to the contact page.
+     */
+    async clickContact(){
+
+        await this.contactButton.click()
 
     }
 
