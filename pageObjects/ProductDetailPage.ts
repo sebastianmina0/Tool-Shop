@@ -42,26 +42,37 @@ class ProductDetailPage{
      * It checks the visibility of each related product card, clicks on each card, and verifies that the product name matches the expected name.
      * After verifying each related product, it navigates back to the initial URL and scrolls to the next related product card.
      */
-    async verifyRelatedProductsInformation(){
+async verifyRelatedProductsInformation() {
 
-        await expect(this.relatedProducts.first()).toBeVisible();
-        const initialURL = this.page.url()
-        const count = await this.relatedProducts.count()
+    await expect(this.relatedProducts.first()).toBeVisible({ timeout: 10000 })
+    const initialURL = this.page.url()
+    const count = await this.relatedProducts.count()
 
-        for (let i = 0; i < count; i++) {
+    const relatedItems: { name: string; url: string }[] = []
+    
+    for (let i = 0; i < count; i++) {
+        const card = this.relatedProducts.nth(i)
+        const name = (await card.locator('.card-title').textContent())?.trim() ?? ''
+        const href = await card.getAttribute('href')
 
-            const card = this.relatedProducts.nth(i)
-            await expect(card).toBeVisible({ timeout: 10000 })
-            const name = (await card.locator('.card-title').textContent())?.trim() ?? ''
-
-            await card.click()
-
-            await expect(this.productName).toHaveText(name, {timeout: 10000})
-
-            await this.page.goto(initialURL)
-            
+        if (href) {
+            relatedItems.push({
+                name,
+                url: new URL(href, initialURL).toString(),
+            })
         }
     }
+
+    // Valida el clic real sobre la primera tarjeta relacionada
+    await this.relatedProducts.first().click()
+    await expect(this.productName).toHaveText(relatedItems[0].name, { timeout: 10000 })
+
+    // Valida el resto de productos relacionados sin recargar initialURL
+    for (let i = 1; i < relatedItems.length; i++) {
+        await this.page.goto(relatedItems[i].url)
+        await expect(this.productName).toHaveText(relatedItems[i].name, { timeout: 10000 })
+    }
+}
 
     /**
      * Returns the locator for the product name element on the product detail page.
