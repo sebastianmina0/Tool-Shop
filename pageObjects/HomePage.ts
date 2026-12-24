@@ -17,6 +17,7 @@ class HomePage{
     productImage: Locator
     categoryButton: Locator
     categoriesDropdown: Locator
+    categoryOption: Locator
     contactButton: Locator
     
     /**
@@ -33,7 +34,8 @@ class HomePage{
         this.productPrice = this.page.locator('span[data-test="product-price"]')
         this.productImage = this.page.locator('img[class="card-img-top"]')
         this.categoryButton = this.page.getByRole('button', {name: 'Categories'})
-        this.categoriesDropdown = this.page.locator('.dropdown-menu.show li')
+        this.categoriesDropdown = this.page.locator('button[data-test="nav-categories"]')
+        this.categoryOption = this.page.locator('ul[aria-label="nav-categories"] a.dropdown-item')
         this.contactButton = this.page.getByRole('link', {name: 'Contact'})
 
     }
@@ -70,21 +72,29 @@ class HomePage{
     }
 
     /**
-     * Opens the Categories menu and selects the item matching the supplied name.
+     * Opens the category dropdown.
+     */
+    async clickCategoryDropdown(){
+
+        await this.categoriesDropdown.click()
+    }
+
+    /**
+     * Opens the category menu and selects the item matching the supplied name.
      * @param categoryName The visible name of the category to select.
      */
-    async clickCategories(categoryName: string){
+    async selectCategory(categoryName: string){
 
         await this.categoryButton.click()
-        await expect(this.categoriesDropdown.first()).toBeVisible()
+        await expect(this.categoryOption.first()).toBeVisible()
 
-        const allCategoryNames = await this.categoriesDropdown.allTextContents()
-        const count = await this.categoriesDropdown.count()
+        const allCategoryNames = await this.categoryOption.allTextContents()
+        const count = await this.categoryOption.count()
 
         for(let i = 0; i < count; i++){
 
             if(allCategoryNames[i].trim() === categoryName){
-                await this.categoriesDropdown.nth(i).click()
+                await this.categoryOption.nth(i).click()
                 break
             }
         }
@@ -98,6 +108,17 @@ class HomePage{
 
         await this.contactButton.click()
 
+    }
+
+    /**
+     * Opens the category dropdown and returns the visible category names.
+     * @returns Array<string> The category names with surrounding whitespace removed.
+     */
+    async getAllCategories(): Promise<Array<string>> {
+
+        await this.clickCategoryDropdown()
+        const categoryNames = await this.categoryOption.allTextContents()
+        return categoryNames.map((text: string) => text.trim())
     }
 
 }

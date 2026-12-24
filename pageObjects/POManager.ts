@@ -61,10 +61,6 @@ class POManger {
      * Returns the instance of the ContactPage class.
      * @returns ContactPage The instance of the ContactPage class.
      */
-    /**
-     * Returns the instance of the ContactPage class.
-     * @returns ContactPage The instance of the ContactPage class.
-     */
     getContactPage(){
 
         return this.contactPage

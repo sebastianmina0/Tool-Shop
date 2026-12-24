@@ -22,7 +22,7 @@ class CategoryPage{
     constructor(page: Page){
 
         this.page = page
-        this.title = this.page.locator('h2[data-test="page-title"]')
+        this.title = this.page.locator('[data-test="page-title"]')
         this.ratingBadge = new RatingBadge(page)
 
     }

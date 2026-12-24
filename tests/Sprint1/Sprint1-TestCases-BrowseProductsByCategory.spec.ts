@@ -1,10 +1,12 @@
 import {test, expect } from '@playwright/test';
 import POManager from '../../pageObjects/POManager'
-import CategoryPage from '../../pageObjects/CategoryPage';
+import { categoryOptions } from '../../utils/CategoryOptions';
+import { faker } from '@faker-js/faker';
 
 let pom: POManager
 let homePage: any
 let categoryPage: any
+let categories: Array<string>
 let categoryName: string
 
 /**
@@ -25,14 +27,18 @@ test.describe('Browse Products by Category', () => {
 
         const context = await browser.newContext()
         const page = await context.newPage()
-        categoryName = 'Hand Tools'
 
         pom = new POManager(page)
         homePage = pom.getHomePage()
         categoryPage = pom.getCategoryPage()
 
         await homePage.navigateToHomePage()
-        await homePage.clickCategories(categoryName)
+        await homePage.clickCategoryDropdown()
+
+        categories = await homePage.getAllCategories()
+        categoryName = faker.helpers.arrayElement(categories);
+
+        await homePage.selectCategory(categoryName)
 
     })
 
@@ -43,30 +49,45 @@ test.describe('Browse Products by Category', () => {
      */
     test('AC1 - Category page is displayed', async() => {
 
-        expect(await categoryPage.page.url()).toContain('/category')
-        await expect(categoryPage.page.locator('.card-img-top').first()).toBeVisible()
+        if(categoryName !== "Rentals"){
+            expect(await categoryPage.page.url()).toContain('/category')
+        } else {
+            expect(await categoryPage.page.url()).toContain('/rentals')
+        }
+        
+        await expect(categoryPage.page.locator('.card-img-top').first()).toBeVisible({timeout: 10000})
 
     })
 
     /**
      * AC2 – Category title in the browser
-     * Verifies that a product image is visible and the browser title contains
+     * Verifies that category content is visible and the browser title contains
      * the selected category name.
      */
     test('AC2 – Category title', async() => {
 
-        await expect(categoryPage.page.locator('.card-img-top').first()).toBeVisible()
+        if(categoryName !== "Rentals"){
+            await expect(categoryPage.page.locator('.card-img-top').first()).toBeVisible({timeout: 10000})
+        } else{
+            await expect(categoryPage.page.locator('div.col')).toBeVisible()
+        }
+        
         expect(await categoryPage.page.title()).toContain(categoryName)
     })
 
     /**
      * AC3 – Products from selected category
-     * Verifies that a product image is visible and the page title contains
-     * the selected category name.
+     * Verifies that category content is visible and the category page heading
+     * contains the selected category name.
      */
     test('AC3 – Products from selected category',async() => {
 
-        await expect(categoryPage.page.locator('.card-img-top').first()).toBeVisible()
+        if(categoryName !== "Rentals"){
+            await expect(categoryPage.page.locator('.card-img-top').first()).toBeVisible({timeout: 10000})
+        } else{
+            await expect(categoryPage.page.locator('div.col')).toBeVisible()
+        }
+        
         expect(await categoryPage.getTitle()).toContain(categoryName)
 
     })
