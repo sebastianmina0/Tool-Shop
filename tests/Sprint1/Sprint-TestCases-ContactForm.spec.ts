@@ -1,11 +1,8 @@
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
 import POManager from '../../pageObjects/POManager'
 import { subjectNames } from '../../utils/ContactFormData'
 import { faker } from '@faker-js/faker'
-
-let pom: POManager
-let homePage: any
-let contactPage: any 
+import {test} from '../../utils/Fixture'
 
 /**
  * Contact Form
@@ -16,35 +13,22 @@ let contactPage: any
  */
 test.describe('Contact Form', () => {
 
-    /**
-     * Before All Hook
-     * Creates a browser page, opens the application home page, and navigates
-     * to the contact form for the test cases.
-     */
-    test.beforeAll(async ({ browser }) => {
+    /** Opens the contact page before each form-related test. */
+    test.beforeEach(async({homePageDisplayed}) => {
 
-    const context = await browser.newContext()
-    const page = await context.newPage()
-
-    pom = new POManager(page)
-    homePage = pom.getHomePage()
-    contactPage = pom.getContactPage()
-
-    await homePage.navigateToHomePage()
-    await homePage.clickContact()
+        await homePageDisplayed.clickContact()
 
     })
-
     /**
      * AC1 – Contact form is accessible
      * Verifies that the contact page URL is open and the form is visible.
      *
      * @test {AC1 – Contact form is accessible}
      */
-    test('AC1 – Contact form is accessible', async() => {
-
-        expect(await contactPage.page.url()).toContain('/contact')
-        expect(await contactPage.getForm()).toBeVisible()
+    test('AC1 – Contact form is accessible', async({contactPageDisplayed}) => {
+        
+        await expect(contactPageDisplayed.page).toHaveURL('https://practicesoftwaretesting.com/contact')
+        await expect(contactPageDisplayed.getForm()).toBeVisible()
 
     })
 
@@ -55,16 +39,14 @@ test.describe('Contact Form', () => {
      *
      * @test {AC2 – Required fields}
      */
-    test('AC2 – Required fields', async() => {
+    test('AC2 – Required fields', async({contactPageDisplayed}) => {
 
-        expect(await contactPage.page.url()).toContain('/contact')
-
-        expect(await contactPage.getForm()).toBeVisible()
-        expect(await contactPage.getFirstName()).toBeVisible()
-        expect(await contactPage.getLastName()).toBeVisible()
-        expect(await contactPage.getEmail()).toBeVisible()
-        expect(await contactPage.getSubject()).toBeVisible()
-        expect(await contactPage.getMessage()).toBeVisible()
+        await expect(contactPageDisplayed.getForm()).toBeVisible()
+        await expect(contactPageDisplayed.getFirstName()).toBeVisible()
+        await expect(contactPageDisplayed.getLastName()).toBeVisible()
+        await expect(contactPageDisplayed.getEmail()).toBeVisible()
+        await expect(contactPageDisplayed.getSubject()).toBeVisible()
+        await expect(contactPageDisplayed.getMessage()).toBeVisible()
     })
 
 
@@ -74,15 +56,14 @@ test.describe('Contact Form', () => {
      *
      * @test {AC3 – Subject options}
      */
-    test('AC3 – Subject options', async() => {
+    test('AC3 – Subject options', async({contactPageDisplayed}) => {
 
         const expectedValues = subjectNames
 
         expectedValues.sort()
-        expect(await contactPage.page.url()).toContain('/contact')
-        expect(await contactPage.getSubject()).toBeVisible()
+        await expect(contactPageDisplayed.getSubject()).toBeVisible()
 
-        const values = (await contactPage.getSubject()
+        const values = (await contactPageDisplayed.getSubject()
         .locator('option:not([disabled])').allTextContents()).map((text: string) => text.trim())
         values.sort()
 
@@ -97,14 +78,13 @@ test.describe('Contact Form', () => {
      *
      * @test {AC4 – Message minimum length}
      */
-    test('AC4 – Message minimum length', async() => {
+    test('AC4 – Message minimum length', async({contactPageDisplayed}) => {
 
-        expect(await contactPage.page.url()).toContain('/contact')
-        expect(await contactPage.getSubject()).toBeVisible()
+        await expect(contactPageDisplayed.getSubject()).toBeVisible()
 
-        await contactPage.getMessage().fill('Less than 50')
-        await contactPage.getSendButton().click()
-        expect(await contactPage.page.getByText('Message must be minimal 50 characters')).toBeVisible()
+        await contactPageDisplayed.getMessage().fill('Less than 50')
+        await contactPageDisplayed.getSendButton().click()
+        await expect(contactPageDisplayed.page.getByText('Message must be minimal 50 characters')).toBeVisible()
 
     })
 
@@ -115,30 +95,19 @@ test.describe('Contact Form', () => {
      *
      * @test {AC5 – Successful submission}
      */
-    test('AC5 – Successful submission', async() => {
+    test('AC5 – Successful submission', async({contactPageDisplayed}) => {
 
-        expect(await contactPage.page.url()).toContain('/contact')
-        expect(await contactPage.getSubject()).toBeVisible()
+        await expect(contactPageDisplayed.getSubject()).toBeVisible()
         
-        const optValues = await contactPage.getSubject().locator('option:not([disabled])').
+        const optValues = await contactPageDisplayed.getSubject().locator('option:not([disabled])').
         evaluateAll((options: HTMLOptionElement[]) => options.map((opt) => opt.value))
         
-        await contactPage.completeForm(optValues[faker.number.int({ min: 0, max: optValues.length - 1 })])
+        await contactPageDisplayed.completeForm(optValues[faker.number.int({ min: 0, max: optValues.length - 1 })])
 
-        await contactPage.getSendButton().click()
-        await expect(contactPage.page.getByText('Thanks for your message! We will contact you shortly.', {tiemout: '10000'})).toBeVisible()
-        await expect(contactPage.getForm()).toBeHidden()
+        await contactPageDisplayed.getSendButton().click()
+        await expect(contactPageDisplayed.page.getByText('Thanks for your message! We will contact you shortly.')).toBeVisible({ timeout: 10000 })
+        await expect(contactPageDisplayed.getForm()).toBeHidden()
 
     })
-
-     /**
-      * After All Hook
-      * This hook runs after all test cases in the suite.
-      * It closes the browser page.
-      */
-     test.afterAll(async () => {
- 
-         await homePage.page.close()
-     } )
 
 })

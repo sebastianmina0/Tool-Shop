@@ -11,7 +11,7 @@ import { Page } from "@playwright/test"
  * @class POManger
  * @constructor
  */
-class POManger {
+class POManager {
 
     page: Page
     homePage: HomePage
@@ -67,4 +67,4 @@ class POManger {
     }
 
 }
-export default POManger
+export default POManager

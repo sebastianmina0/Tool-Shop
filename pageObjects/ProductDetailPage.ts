@@ -26,7 +26,7 @@ class ProductDetailPage{
     constructor(page: Page){
         
         this.page = page
-        this.productName = this.page.locator('h1[data-test="product-name"]')
+        this.productName = this.page.locator('[data-test="product-name"]')
         this.productPrice = this.page.locator('span[data-test="unit-price"]')
         this.productImage = this.page.locator('img.figure-img.img-fluid')
         this.productDescription = this.page.locator('#description')

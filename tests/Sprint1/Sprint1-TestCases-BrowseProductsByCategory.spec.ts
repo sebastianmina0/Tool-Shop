@@ -1,13 +1,9 @@
-import {test, expect } from '@playwright/test';
+import {expect } from '@playwright/test';
 import POManager from '../../pageObjects/POManager'
-import { categoryOptions } from '../../utils/CategoryOptions';
 import { faker } from '@faker-js/faker';
+import {test} from '../../utils/Fixture'
 
-let pom: POManager
-let homePage: any
-let categoryPage: any
-let categories: Array<string>
-let categoryName: string
+let category: string
 
 /**
  * Browse Products by Category
@@ -18,27 +14,12 @@ let categoryName: string
  */
 test.describe('Browse Products by Category', () => {
 
-    /**
-     * Before All Hook
-     * Creates a browser page, opens the home page, and selects the category
-     * used by the test cases.
-     */
-    test.beforeAll(async({browser}) => {
 
-        const context = await browser.newContext()
-        const page = await context.newPage()
+    /** Selects the random category provided by the test fixture before each test. */
+    test.beforeEach(async({homePageDisplayed,categoryName}) => {
 
-        pom = new POManager(page)
-        homePage = pom.getHomePage()
-        categoryPage = pom.getCategoryPage()
-
-        await homePage.navigateToHomePage()
-        await homePage.clickCategoryDropdown()
-
-        categories = await homePage.getAllCategories()
-        categoryName = faker.helpers.arrayElement(categories);
-
-        await homePage.selectCategory(categoryName)
+        category = categoryName
+        await homePageDisplayed.selectCategory(category)
 
     })
 
@@ -47,15 +28,15 @@ test.describe('Browse Products by Category', () => {
      * Verifies that category navigation opens a category URL and displays
      * at least one product image.
      */
-    test('AC1 - Category page is displayed', async() => {
+    test('AC1 - Category page is displayed', async({categoryPageDisplayed}) => {
 
-        if(categoryName !== "Rentals"){
-            expect(await categoryPage.page.url()).toContain('/category')
+        if(category !== "Rentals"){
+            expect(categoryPageDisplayed.page.url()).toContain('/category')
         } else {
-            expect(await categoryPage.page.url()).toContain('/rentals')
+            expect(categoryPageDisplayed.page.url()).toContain('/rentals')
         }
         
-        await expect(categoryPage.page.locator('.card-img-top').first()).toBeVisible({timeout: 10000})
+        await expect(categoryPageDisplayed.page.locator('.card-img-top').first()).toBeVisible({timeout: 10000})
 
     })
 
@@ -64,15 +45,15 @@ test.describe('Browse Products by Category', () => {
      * Verifies that category content is visible and the browser title contains
      * the selected category name.
      */
-    test('AC2 – Category title', async() => {
+    test('AC2 – Category title', async({categoryPageDisplayed}) => {
 
-        if(categoryName !== "Rentals"){
-            await expect(categoryPage.page.locator('.card-img-top').first()).toBeVisible({timeout: 10000})
+        if(category !== "Rentals"){
+            await expect(categoryPageDisplayed.page.locator('.card-img-top').first()).toBeVisible({timeout: 20000})
         } else{
-            await expect(categoryPage.page.locator('div.col')).toBeVisible()
+            await expect(categoryPageDisplayed.page.locator('div.col')).toBeVisible()
         }
         
-        expect(await categoryPage.page.title()).toContain(categoryName)
+        expect(await categoryPageDisplayed.page.title()).toContain(category)
     })
 
     /**
@@ -80,27 +61,16 @@ test.describe('Browse Products by Category', () => {
      * Verifies that category content is visible and the category page heading
      * contains the selected category name.
      */
-    test('AC3 – Products from selected category',async() => {
+    test('AC3 – Products from selected category',async({categoryPageDisplayed}) => {
 
-        if(categoryName !== "Rentals"){
-            await expect(categoryPage.page.locator('.card-img-top').first()).toBeVisible({timeout: 10000})
+        if(category !== "Rentals"){
+            await expect(categoryPageDisplayed.page.locator('.card-img-top').first()).toBeVisible({timeout: 20000})
         } else{
-            await expect(categoryPage.page.locator('div.col')).toBeVisible()
+            await expect(categoryPageDisplayed.page.locator('div.col')).toBeVisible()
         }
         
-        expect(await categoryPage.getTitle()).toContain(categoryName)
+        expect(await categoryPageDisplayed.getTitle()).toContain(category)
 
     })
-
-     /**
-      * After All Hook
-      * This hook runs after all test cases in the suite.
-      * It closes the browser page.
-      */
-     test.afterAll(async () => {
- 
-         await homePage.page.close()
-     } )
-
 
 })

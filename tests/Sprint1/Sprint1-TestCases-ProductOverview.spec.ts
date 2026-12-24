@@ -1,8 +1,5 @@
-import { test, expect } from '@playwright/test';
-import POManager from '../../pageObjects/POManager'
-
-let pom: POManager
-let homePage: any
+import { expect } from '@playwright/test';
+import {test} from '../../utils/Fixture'
 
 /**
  * Product Overview
@@ -14,34 +11,16 @@ let homePage: any
 test.describe('Product Overview', () => {
 
     /**
-     * Before All Hook
-     * This hook runs before all test cases in the suite.
-     * It initializes the POManager and navigates to the home page.
-     */
-    test.beforeAll(async ({ browser }) => {
-
-    const context = await browser.newContext()
-    const page = await context.newPage()
-
-    pom = new POManager(page)
-    homePage = pom.getHomePage()
-
-    await homePage.navigateToHomePage()
-    expect(await homePage.productsGrid.isVisible()).toBeTruthy()
-
-    })
-
-    /**
      * Test Case: AC1 – Product overview is displayed
      * This test case verifies that the product overview is displayed on the home page.
      * It checks if the products grid is visible.
      *
      * @test {AC1 – Product overview is displayed}
      */
-    test('AC1 – Product overview is displayed', async () => {
+    test('AC1 – Product overview is displayed', async ({homePageDisplayed}) => {
 
-        await homePage.navigateToHomePage()
-        expect(await homePage.productsGrid.isVisible()).toBeTruthy()
+        //await homePage.navigateToHomePage()
+        expect(await homePageDisplayed.productsGrid.isVisible()).toBeTruthy()
 
     })
 
@@ -51,9 +30,9 @@ test.describe('Product Overview', () => {
      *
      * @test {AC2 – Product card information}
      */
-    test('AC2 – Product card information', async () => {
+    test('AC2 – Product card information', async ({homePageDisplayed}) => {
 
-        await homePage.verifyProductCardInformation()
+        await homePageDisplayed.verifyProductCardInformation()
 
     })
 
@@ -63,23 +42,12 @@ test.describe('Product Overview', () => {
      *
      * @test {AC3 – Navigating to product detail}
      */
-    test('AC3 – Navigating to product detail', async () => {
+    test('AC3 – Navigating to product detail', async ({homePageDisplayed}) => {
 
-        await homePage.productCards.last().click()
-        expect(await homePage.page.url()).toContain('/product/')
+        await homePageDisplayed.productCards.last().click()
+        expect(homePageDisplayed.page.url()).toContain('/product/')
 
 
     })
-
-    /**
-     * After All Hook
-     * This hook runs after all test cases in the suite.
-     * It closes the browser page.
-     */
-    test.afterAll(async () => {
-
-        await homePage.page.close()
-    } )
-
 
 })

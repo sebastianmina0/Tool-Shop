@@ -16,7 +16,6 @@ class HomePage{
     productPrice: Locator
     productImage: Locator
     categoryButton: Locator
-    categoriesDropdown: Locator
     categoryOption: Locator
     contactButton: Locator
     
@@ -30,11 +29,10 @@ class HomePage{
         this.page = page
         this.productsGrid = this.page.locator('.col-md-9')
         this.productCards = this.productsGrid.locator('a.card')
-        this.productName = this.page.locator('h5[data-test="product-name"]')
+        this.productName = this.page.locator('[data-test="product-name"]')
         this.productPrice = this.page.locator('span[data-test="product-price"]')
         this.productImage = this.page.locator('img[class="card-img-top"]')
         this.categoryButton = this.page.getByRole('button', {name: 'Categories'})
-        this.categoriesDropdown = this.page.locator('button[data-test="nav-categories"]')
         this.categoryOption = this.page.locator('ul[aria-label="nav-categories"] a.dropdown-item')
         this.contactButton = this.page.getByRole('link', {name: 'Contact'})
 
@@ -76,7 +74,7 @@ class HomePage{
      */
     async clickCategoryDropdown(){
 
-        await this.categoriesDropdown.click()
+        await this.categoryButton.click()
     }
 
     /**
@@ -85,7 +83,7 @@ class HomePage{
      */
     async selectCategory(categoryName: string){
 
-        await this.categoryButton.click()
+        await this.clickCategoryDropdown()
         await expect(this.categoryOption.first()).toBeVisible()
 
         const allCategoryNames = await this.categoryOption.allTextContents()
@@ -119,6 +117,16 @@ class HomePage{
         await this.clickCategoryDropdown()
         const categoryNames = await this.categoryOption.allTextContents()
         return categoryNames.map((text: string) => text.trim())
+    }
+
+    /**
+     * Returns the trimmed names of all products currently shown on the home page.
+     * @returns Promise<Array<string>> The visible product names.
+     */
+    async getAllProductNames(): Promise <Array<string>>{
+
+        const productNames = await this.productName.allTextContents()
+        return productNames.map((text: string) => text.trim())
     }
 
 }

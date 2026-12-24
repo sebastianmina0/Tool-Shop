@@ -1,10 +1,8 @@
-import { test, expect } from '@playwright/test';
-import POManager from '../../pageObjects/POManager'
+import { expect } from '@playwright/test';
+import {test} from '../../utils/Fixture'
 
-let pom: POManager
-let homePage: any
-let productDetailPage: any
 let name: string
+
 
 /**
  * Product Detail
@@ -15,25 +13,11 @@ let name: string
  */
 test.describe('Product Detail', () => {
 
-    /**
-     * Before All Hook
-     * This hook runs before all test cases in the suite.
-     * It navigates to the home page, selects a product, and opens its detail page.
-     */
-    test.beforeAll(async ({ browser }) => {
-    
-    const context = await browser.newContext()
-    const page = await context.newPage()
+    /** Opens the randomly selected product before each detail-page test. */
+    test.beforeEach(async ({homePageDisplayed, productName}) =>{
 
-    pom = new POManager(page)
-    homePage = pom.getHomePage()
-    productDetailPage = pom.getProductDetailPage()
-
-    await homePage.navigateToHomePage()
-    expect(await homePage.productsGrid.isVisible()).toBeTruthy()
-    name = await homePage.productName.last().textContent()
-
-    await homePage.productCards.last().click()
+        name = productName
+        await homePageDisplayed.productCards.getByText(name, {exact: true}).click()
 
     })
 
@@ -41,9 +25,9 @@ test.describe('Product Detail', () => {
      * AC1 – Product detail page is displayed
      * Verifies that the detail page displays the name of the selected product.
      */
-    test('AC1 – Product detail page is displayed', async () => {
-
-        await expect(productDetailPage.getProductName()).toHaveText(name);
+    test('AC1 – Product detail page is displayed', async ({productDetailPageDisplayed}) => {
+        
+        expect((await productDetailPageDisplayed.getProductName().textContent())?.trim()).toBe(name);
 
     })
 
@@ -51,14 +35,14 @@ test.describe('Product Detail', () => {
      * AC2 – Product information shown
      * Verifies that the product image, name, price, description, category, and brand are visible.
      */
-    test('AC2 – Product information shown', async () => {
+    test('AC2 – Product information shown', async ({productDetailPageDisplayed}) => {
 
-        await expect(productDetailPage.getProductName()).toBeVisible()
-        await expect(productDetailPage.getProductPrice()).toBeVisible()
-        await expect(productDetailPage.getProductImage()).toBeVisible()
-        await expect(productDetailPage.getProductDescription()).toBeVisible()
-        await expect(productDetailPage.getCategoryBadge()).toBeVisible()
-        await expect(productDetailPage.getBrandBadge()).toBeVisible()
+        await expect(productDetailPageDisplayed.getProductName()).toBeVisible()
+        await expect(productDetailPageDisplayed.getProductPrice()).toBeVisible()
+        await expect(productDetailPageDisplayed.getProductImage()).toBeVisible()
+        await expect(productDetailPageDisplayed.getProductDescription()).toBeVisible()
+        await expect(productDetailPageDisplayed.getCategoryBadge()).toBeVisible()
+        await expect(productDetailPageDisplayed.getBrandBadge()).toBeVisible()
     })
 
     
@@ -66,19 +50,9 @@ test.describe('Product Detail', () => {
      * AC3 – Related products
      * Verifies the information displayed for related products.
      */
-    /*test('AC3 – Related products', async () => {
+    test('AC3 – Related products', async ({productDetailPageDisplayed}) => {
 
-        await productDetailPage.verifyRelatedProductsInformation()
-    })*/
-
-     /**
-      * After All Hook
-      * This hook runs after all test cases in the suite.
-      * It closes the browser page.
-      */
-     test.afterAll(async () => {
- 
-         await homePage.page.close()
-     } )
+        await productDetailPageDisplayed.verifyRelatedProductsInformation()
+    })
         
 })
