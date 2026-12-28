@@ -5,10 +5,10 @@ import ProductDetailPage from "./ProductDetailPage"
 import { Page } from "@playwright/test"
 
 /**
- * POManger class is responsible for managing the page objects used in the tests.
+ * POManager class is responsible for managing the page objects used in the tests.
  * It initializes and provides access to the application's page objects.
  *
- * @class POManger
+ * @class POManager
  * @constructor
  */
 class POManager {
@@ -20,7 +20,7 @@ class POManager {
     contactPage: ContactPage
 
     /**
-     *  Creates an instance of POManger.
+     *  Creates an instance of POManager.
      *  Initializes the page object instances with the provided Page object.
      * @param page The Playwright Page shared by the page objects.
      */

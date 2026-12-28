@@ -1,4 +1,5 @@
 /**
- * Category names available to category-related tests.
+ * Catalog sort values accepted by the product sort selector.
+ * Values use the site's `field,direction` format.
  */
-export const sortOptions = ['name,asc', 'name,desc', 'price,desc', 'price,asc', 'co2_rating,asc', 'co2_rating,desc']
+export const SortOptions = ['name,asc', 'name,desc', 'price,desc', 'price,asc', 'co2_rating,asc', 'co2_rating,desc']

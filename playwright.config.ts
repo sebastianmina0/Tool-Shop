@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+/**
+ * Environment variables used by the Playwright configuration.
+ * Optional chaining keeps configuration loading safe outside Node-based CI.
+ */
 const env = (globalThis as unknown as {
   process?: { env?: Record<string, string | undefined> };
 }).process?.env ?? {};
@@ -13,7 +17,8 @@ const env = (globalThis as unknown as {
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
- * See https://playwright.dev/docs/test-configuration.
+ * Playwright configuration for the Tool-Shop end-to-end test suite.
+ * Uses the `tests/` directory and the desktop Chromium project.
  */
 export default defineConfig({
   testDir: './tests',

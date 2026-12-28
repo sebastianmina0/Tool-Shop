@@ -2,14 +2,22 @@ import { expect } from '@playwright/test';
 import {test} from '../../utils/Fixture'
 import { faker } from '@faker-js/faker';
 
+/**
+ * Checks that product-list pagination is visible and changes the displayed products.
+ */
 test.describe('Pagination', () => {
 
+    /** Ensures each pagination test starts on the catalog home page. */
     test.beforeEach(async({homePageDisplayed}) => {
 
         await expect(homePageDisplayed.page).toHaveURL("https://practicesoftwaretesting.com")
 
     })
 
+    /**
+     * AC3 – Pagination controls displayed
+     * Verifies that pagination is visible below the product grid.
+     */
     test('AC3 – Pagination controls displayed', async({homePageDisplayed}) => {
 
         const grid = await homePageDisplayed.productsGrid.boundingBox()
@@ -21,6 +29,11 @@ test.describe('Pagination', () => {
 
     })
 
+    /**
+     * AC4 – Page navigation
+     * Navigates to a randomly chosen page and verifies that its products differ
+     * from those shown on the first page.
+     */
     test('AC4 – Page navigation', async({homePageDisplayed}) => {
 
         const productsFirstPage = await homePageDisplayed.getAllProductNames()

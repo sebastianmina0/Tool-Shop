@@ -23,8 +23,7 @@ test.describe('Browse Products by Category', () => {
 
     /**
      * AC1 – Category page is displayed
-     * Verifies that category navigation opens a category URL and displays
-     * at least one product image.
+     * Verifies that category navigation opens the expected category route.
      */
     test('AC1 - Category page is displayed', async({categoryPageDisplayed}) => {
 

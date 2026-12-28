@@ -5,7 +5,6 @@ import { faker } from '@faker-js/faker';
 import ProductDetailPage from '../pageObjects/ProductDetailPage';
 import CategoryPage from '../pageObjects/CategoryPage';
 import ContactPage from '../pageObjects/ContactPage';
-import { CategoryOptions } from './CategoryOptions';
 
 
 /**
@@ -26,8 +25,8 @@ type Fixtures = {
     productName: string
     /** Random category name selected from the home page category menu. */
     categoryName: string
-    /** Placeholder fixture for selecting a category. */
-    selectCategory: void
+    /** Parent category selected in the product category filter. */
+    selectParentCategory: string
 
 }
 
@@ -93,8 +92,18 @@ export const test = base.extend<Fixtures>(
         const categories = await homePageDisplayed.getAllCategories()
         const category = faker.helpers.arrayElement(categories);
         await use(category)
+    },
+
+    /** Selects and applies a random parent category, then exposes its name. */
+    selectParentCategory: async({homePageDisplayed}, use) =>
+    {
+        await expect(homePageDisplayed.categoryFieldSet).toBeVisible()
+        const parent = homePageDisplayed.getParentCategory()
+
+        await homePageDisplayed.categoryFieldSet.getByText(parent, {exact: true}).click()
+        await homePageDisplayed.page.waitForResponse(
+            (response) => response.url().includes('/products') && response.status() === 200)
+        await use(parent)
     }
-
-
 
 })

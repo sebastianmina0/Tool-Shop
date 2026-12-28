@@ -1,5 +1,10 @@
-import { Page, Locator, expect } from "@playwright/test";
-import PaginationElement from "./pageComponents/PaginationElement";
+import { Page, Locator, expect } from "@playwright/test"
+import PaginationElement from "./pageComponents/PaginationElement"
+import { CategoryOptions } from "../utils/CategoryOptions"
+import { Brands } from "../utils/BrandOptions"
+import { SortOptions } from "../utils/SortOptions"
+import { faker } from "@faker-js/faker"
+
 
 /**
  * HomePage class represents the home page of the application.
@@ -24,6 +29,7 @@ class HomePage{
     searchButton: Locator
     sortOption: Locator
     categoryFieldSet: Locator
+    brandFieldSet: Locator
 
     
     /**
@@ -47,7 +53,7 @@ class HomePage{
         this.searchButton = this.page.getByRole('button', {name: 'Search'})
         this.sortOption = this.page.locator('.form-select')
         this.categoryFieldSet = this.page.locator('fieldset').first()
-
+        this.brandFieldSet = this.page.locator('fieldset').filter({ hasText: 'Brands' })
 
     }
 
@@ -142,6 +148,64 @@ class HomePage{
         return productNames.map((text: string) => text.trim())
     }
 
+    /**
+     * Selects a parent category at random from the categories available in the
+     * category filter.
+     * @returns The selected parent category name.
+     */
+    getParentCategory(): string {
+
+        const parents = Object.keys(CategoryOptions)
+        const parentCategory = faker.helpers.arrayElement(parents)
+        return parentCategory
+    }
+
+    /**
+     * Selects a child category at random from a randomly selected parent.
+     * @returns The selected child category name.
+     */
+    getSubCategory(): string{
+
+        const parent = this.getParentCategory()
+        const subs = Object.values(CategoryOptions[parent as keyof typeof CategoryOptions])
+        const subCategory = faker.helpers.arrayElement(subs)
+        return subCategory
+    }
+
+    /**
+     * Selects a child category at random from the supplied parent category.
+     * @param parent Parent category whose child categories are candidates.
+     * @returns The selected child category name.
+     */
+    getSubCategoryWithParent(parent: string){
+
+        const subs = Object.values(CategoryOptions[parent as keyof typeof CategoryOptions])
+        const subCategory = faker.helpers.arrayElement(subs)
+        return subCategory
+
+    }
+
+    /**
+     * Selects a brand at random from the configured brand list.
+     * @returns The selected brand name.
+     */
+    getBrand(): string{
+
+        const brands = Brands
+        const brand = faker.helpers.arrayElement(brands)
+        return brand
+    }
+
+    /**
+     * Selects a sort key at random from the configured sort options.
+     * @returns The selected sort option value.
+     */
+    getSortOption(): string{
+
+        const options = SortOptions
+        const option = faker.helpers.arrayElement(options)
+        return option
+    }
 }
 
 export default HomePage

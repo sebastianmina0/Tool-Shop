@@ -10,10 +10,15 @@ import {Page, Locator} from '@playwright/test'
 class RatingBadge{
 
     readonly page: Page
+    /** Locator for an active CO2 rating A badge. */
     readonly ratingBadgeA: Locator
+    /** Locator for an active CO2 rating B badge. */
     readonly ratingBadgeB: Locator
+    /** Locator for an active CO2 rating C badge. */
     readonly ratingBadgeC: Locator
+    /** Locator for an active CO2 rating D badge. */
     readonly ratingBadgeD: Locator
+    /** Locator for an active CO2 rating E badge. */
     readonly ratingBadgeE: Locator
 
     /**

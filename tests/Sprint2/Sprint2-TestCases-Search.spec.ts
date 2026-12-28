@@ -1,22 +1,36 @@
 import { expect } from '@playwright/test';
 import {test} from '../../utils/Fixture'
-import { faker } from '@faker-js/faker';
+import { CategoryOptions } from '../../utils/CategoryOptions';
 
+/**
+ * Verifies catalog search visibility, matching results, and interaction with
+ * existing catalog filters.
+ */
 test.describe('Search', () => {
 
+    /** Ensures search tests start at the catalog home page. */
     test.beforeEach(async({homePageDisplayed}) => {
 
         await expect(homePageDisplayed.page).toHaveURL("https://practicesoftwaretesting.com")
 
     })
 
+    /**
+     * AC5 – Search input is displayed
+     * Verifies that the product search field is visible.
+     */
     test('AC5 – Search input is displayed', async({homePageDisplayed}) => {
 
         await expect(homePageDisplayed.searchBox).toBeVisible()
     })
 
-    //Cannot test properly AC6 AND AC7, error message is not shown when testing manually
+    // AC6–AC7 are not covered: the expected error message was not displayed during manual verification.
 
+    /**
+     * AC8 – Search results displayed
+     * Searches for a known catalog term and verifies every result matches it,
+     * or that the empty-results message is shown.
+     */
     test('AC8 – Search results displayed', async({homePageDisplayed}) => {
 
         const word = "Hammer"
@@ -43,8 +57,36 @@ test.describe('Search', () => {
 
     })
 
-    test('AC9 – Search resets filters', async({homePageDisplayed}) => {
-        
+    /** Exercises search behavior after category, brand, and sort filters are set. */
+    test.describe(() =>{
+
+        /** Applies a random category, brand, and sort selection before the test. */
+        test.beforeEach(async({homePageDisplayed}) => {
+
+            const parent = homePageDisplayed.getParentCategory()
+            const subCategory = homePageDisplayed.getSubCategoryWithParent(parent)
+            const brand = homePageDisplayed.getBrand()
+            const option = homePageDisplayed.getSortOption()
+
+            await homePageDisplayed.categoryFieldSet.getByText(subCategory, { exact: true }).click()
+            await homePageDisplayed.brandFieldSet.getByText(brand).click()
+            await homePageDisplayed.sortOption.selectOption(option)
+            await homePageDisplayed.page.waitForResponse(
+            (response) => response.url().includes('/products') && response.status() === 200)
+
+        })
+
+        /**
+         * AC9 – Search resets filters
+         * Verifies that the clear-filters action restores an unfiltered product.
+         */
+        test('AC9 – Search resets filters', async({homePageDisplayed}) => {
+
+            await expect(homePageDisplayed.page.getByRole('button', { name: 'X' })).toBeVisible()
+            await homePageDisplayed.page.getByRole('button', { name: 'X' }).click()
+            await expect(homePageDisplayed.page.getByText('Combination Pliers')).toBeVisible()
+        })
 
     })
+
 })

@@ -5,9 +5,13 @@ import { faker } from '@faker-js/faker';
  */
 export interface ContactFormData{
 
+    /** First name entered in the contact form. */
     firstName: string
+    /** Last name entered in the contact form. */
     lastName: string
+    /** Email address entered in the contact form. */
     email: string
+    /** Message entered in the contact form. */
     message: string
 }
 
