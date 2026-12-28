@@ -1,5 +1,4 @@
 import { expect } from '@playwright/test'
-import POManager from '../../pageObjects/POManager'
 import { subjectNames } from '../../utils/ContactFormData'
 import { faker } from '@faker-js/faker'
 import {test} from '../../utils/Fixture'

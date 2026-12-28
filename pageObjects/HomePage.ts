@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from "@playwright/test";
+import PaginationElement from "./pageComponents/PaginationElement";
 
 /**
  * HomePage class represents the home page of the application.
@@ -18,6 +19,12 @@ class HomePage{
     categoryButton: Locator
     categoryOption: Locator
     contactButton: Locator
+    paginationElement: PaginationElement
+    searchBox: Locator
+    searchButton: Locator
+    sortOption: Locator
+    categoryFieldSet: Locator
+
     
     /**
      * Creates an instance of HomePage.
@@ -27,7 +34,7 @@ class HomePage{
     constructor(page: Page){
         
         this.page = page
-        this.productsGrid = this.page.locator('.col-md-9')
+        this.productsGrid = this.page.locator('.col-md-9 .container')
         this.productCards = this.productsGrid.locator('a.card')
         this.productName = this.page.locator('[data-test="product-name"]')
         this.productPrice = this.page.locator('span[data-test="product-price"]')
@@ -35,6 +42,12 @@ class HomePage{
         this.categoryButton = this.page.getByRole('button', {name: 'Categories'})
         this.categoryOption = this.page.locator('ul[aria-label="nav-categories"] a.dropdown-item')
         this.contactButton = this.page.getByRole('link', {name: 'Contact'})
+        this.paginationElement = new PaginationElement(page)
+        this.searchBox = this.page.locator('#search-query')
+        this.searchButton = this.page.getByRole('button', {name: 'Search'})
+        this.sortOption = this.page.locator('.form-select')
+        this.categoryFieldSet = this.page.locator('fieldset').first()
+
 
     }
 

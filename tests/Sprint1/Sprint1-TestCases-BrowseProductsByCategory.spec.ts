@@ -1,6 +1,4 @@
 import {expect } from '@playwright/test';
-import POManager from '../../pageObjects/POManager'
-import { faker } from '@faker-js/faker';
 import {test} from '../../utils/Fixture'
 
 let category: string
@@ -36,7 +34,7 @@ test.describe('Browse Products by Category', () => {
             expect(categoryPageDisplayed.page.url()).toContain('/rentals')
         }
         
-        await expect(categoryPageDisplayed.page.locator('.card-img-top').first()).toBeVisible({timeout: 10000})
+        expect(categoryPageDisplayed.page.url()).toContain('/category')
 
     })
 

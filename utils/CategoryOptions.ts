@@ -1,4 +1,5 @@
-/**
- * Category names available to category-related tests.
- */
-export const categoryOptions = ['Hand Tools', 'Power Tools', 'Other', 'Special Tools', 'Rentals']
+export const CategoryOptions = {
+  'Hand Tools': ['Hammer', 'Hand Saw', 'Wrench', 'Screwdriver', 'Pliers', 'Chisels', 'Measures'],
+  'Power Tools': ['Grinder', 'Sander', 'Saw', 'Drill'],
+  'Other': ['Tool Belts', 'Storage Solutions', 'Workbench', 'Safety Gear', 'Fasteners'],
+}

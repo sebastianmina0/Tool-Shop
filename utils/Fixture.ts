@@ -5,6 +5,7 @@ import { faker } from '@faker-js/faker';
 import ProductDetailPage from '../pageObjects/ProductDetailPage';
 import CategoryPage from '../pageObjects/CategoryPage';
 import ContactPage from '../pageObjects/ContactPage';
+import { CategoryOptions } from './CategoryOptions';
 
 
 /**
@@ -25,6 +26,8 @@ type Fixtures = {
     productName: string
     /** Random category name selected from the home page category menu. */
     categoryName: string
+    /** Placeholder fixture for selecting a category. */
+    selectCategory: void
 
 }
 
@@ -91,7 +94,6 @@ export const test = base.extend<Fixtures>(
         const category = faker.helpers.arrayElement(categories);
         await use(category)
     }
-
 
 
 
