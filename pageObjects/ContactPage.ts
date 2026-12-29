@@ -42,14 +42,14 @@ class ContactPage{
 
     /**
      * Fills the contact form with configured contact details and the selected subject.
-     * @param subejctValue The value of the subject option to select.
+     * @param subjectValue The value of the subject option to select.
      */
-    async completeForm(subejctValue: string){
+    async completeForm(subjectValue: string){
 
         await this.firstName.fill(contactData.firstName)
         await this.lastName.fill(contactData.lastName)
         await this.email.fill(contactData.email)
-        await this.subject.selectOption(subejctValue)
+        await this.subject.selectOption(subjectValue)
         await this.message.fill(contactData.message)
 
     }

@@ -2,20 +2,32 @@ import { expect } from '@playwright/test';
 import {test} from '../../utils/Fixture'
 import { CategoryOptions } from '../../utils/CategoryOptions';
 
+/**
+ * Verifies the brand filter and combinations of brand and category filters.
+ */
 test.describe('Filtering By Brand', () => {
 
-    /** Ensures each pagination test starts on the catalog home page. */
+    /** Ensures each brand-filter test starts on the catalog home page. */
     test.beforeEach(async({homePageDisplayed}) => {
 
         await expect(homePageDisplayed.page).toHaveURL("https://practicesoftwaretesting.com")
 
     })
 
+    /**
+     * AC14 – Brand filter is displayed
+     * Verifies that the brand filter fieldset is visible.
+     */
     test('AC14 – Brand filter is displayed', async({homePageDisplayed}) => {
 
         await expect(homePageDisplayed.brandFieldSet).toBeVisible()
     })
 
+    /**
+     * AC15 – Selecting a brand
+     * Verifies that selecting a brand limits the products and every page of
+     * results to the selected brand.
+     */
     test('AC15 – Selecting a brand', async({homePageDisplayed, selectBrand}) => {
 
         const json = await homePageDisplayed.getProductsResponse(selectBrand)
@@ -56,7 +68,12 @@ test.describe('Filtering By Brand', () => {
         }
     })
 
-test('AC16 – Combining filters', async ({ page, homePageDisplayed, selectBrand }) => {
+    /**
+     * AC16 – Combining filters
+     * Verifies that a category and brand selection return only products that
+     * match both filters across every visible page.
+     */
+    test('AC16 – Combining filters', async ({ page, homePageDisplayed, selectBrand }) => {
 
         const pagination = homePageDisplayed.paginationElement.getPaginationElement()
         const subCategory = homePageDisplayed.getSubCategory()

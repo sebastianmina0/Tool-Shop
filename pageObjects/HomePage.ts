@@ -177,7 +177,7 @@ class HomePage{
      * @param parent Parent category whose child categories are candidates.
      * @returns The selected child category name.
      */
-    getSubCategoryWithParent(parent: string){
+    getSubCategoryWithParent(parent: string): string{
 
         const subs = Object.values(CategoryOptions[parent as keyof typeof CategoryOptions])
         const subCategory = faker.helpers.arrayElement(subs)
@@ -207,6 +207,12 @@ class HomePage{
         return option
     }
 
+    /**
+     * Selects a brand checkbox and returns the JSON payload from the triggered
+     * products API response.
+     * @param brandName Visible name of the brand to select.
+     * @returns The parsed products API response.
+     */
     async getProductsResponse(brandName: string): Promise<any> {
 
         const brandCheckbox = this.page.getByText(brandName, { exact: true })

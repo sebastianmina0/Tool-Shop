@@ -27,7 +27,9 @@ type Fixtures = {
     categoryName: string
     /** Parent category selected in the product category filter. */
     selectParentCategory: string
+    /** Random brand selected from the catalog brand filter. */
     selectBrand: string
+    /** Reserved fixture value for a captured product API response. */
     productResponse: JSON
 
 }
@@ -108,6 +110,7 @@ export const test = base.extend<Fixtures>(
         await use(parent)
     },
 
+    /** Selects a random brand and exposes its name without applying the filter. */
     selectBrand: async({homePageDisplayed}, use) =>
     {
         await expect(homePageDisplayed.brandFieldSet).toBeVisible()
