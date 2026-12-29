@@ -41,18 +41,18 @@ test.describe('Filtering By Category', () => {
      */
     test('AC13 – Deselecting child categories', async({homePageDisplayed, selectParentCategory}) => {
 
-        await homePageDisplayed.categoryFieldSet.getByText(selectParentCategory).click()
-
+        //await homePageDisplayed.categoryFieldSet.getByText(selectParentCategory).click()
         for(let i = 0; i < Object.keys(CategoryOptions).length; i++){
 
             if(Object.keys(CategoryOptions)[i] === selectParentCategory){
 
                 for(let j = 0; j < Object.values(CategoryOptions[selectParentCategory as keyof typeof CategoryOptions]).length; j++){
 
-                    await expect(homePageDisplayed.categoryFieldSet.getByText(CategoryOptions[selectParentCategory as keyof typeof CategoryOptions][j], {exact: true})).not.toBeChecked()
+                    await homePageDisplayed.categoryFieldSet.getByText(CategoryOptions[selectParentCategory as keyof typeof CategoryOptions][j], {exact: true}).click()
                 }
             }
         }
+        await expect(homePageDisplayed.categoryFieldSet.getByText(selectParentCategory)).not.toBeChecked()
 
     })
 
