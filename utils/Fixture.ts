@@ -27,6 +27,8 @@ type Fixtures = {
     categoryName: string
     /** Parent category selected in the product category filter. */
     selectParentCategory: string
+    selectBrand: string
+    productResponse: JSON
 
 }
 
@@ -104,6 +106,13 @@ export const test = base.extend<Fixtures>(
         await homePageDisplayed.page.waitForResponse(
             (response) => response.url().includes('/products') && response.status() === 200)
         await use(parent)
+    },
+
+    selectBrand: async({homePageDisplayed}, use) =>
+    {
+        await expect(homePageDisplayed.brandFieldSet).toBeVisible()
+        const brand = homePageDisplayed.getBrand()
+        await use(brand)
     }
 
 })

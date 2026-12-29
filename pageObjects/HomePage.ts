@@ -206,6 +206,21 @@ class HomePage{
         const option = faker.helpers.arrayElement(options)
         return option
     }
+
+    async getProductsResponse(brandName: string): Promise<any> {
+
+        const brandCheckbox = this.page.getByText(brandName, { exact: true })
+
+        const [response] = await Promise.all([ 
+        this.page.waitForResponse(
+            (res) =>
+            res.url().includes('/products') &&
+            res.request().method() === 'QUERY'
+            ), brandCheckbox.click()
+        ])
+
+        return await response.json();
+    }
 }
 
 export default HomePage

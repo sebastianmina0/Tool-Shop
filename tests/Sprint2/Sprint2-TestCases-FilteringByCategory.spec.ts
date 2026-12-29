@@ -7,6 +7,13 @@ import { CategoryOptions } from '../../utils/CategoryOptions';
  */
 test.describe('Filtering By Category', () => {
 
+    /** Ensures each pagination test starts on the catalog home page. */
+    test.beforeEach(async({homePageDisplayed}) => {
+
+        await expect(homePageDisplayed.page).toHaveURL("https://practicesoftwaretesting.com")
+
+    })
+
     /**
      * AC10–AC11 – Category filter and hierarchy
      * Verifies that the category filter fieldset is visible.
@@ -41,7 +48,6 @@ test.describe('Filtering By Category', () => {
      */
     test('AC13 – Deselecting child categories', async({homePageDisplayed, selectParentCategory}) => {
 
-        //await homePageDisplayed.categoryFieldSet.getByText(selectParentCategory).click()
         for(let i = 0; i < Object.keys(CategoryOptions).length; i++){
 
             if(Object.keys(CategoryOptions)[i] === selectParentCategory){

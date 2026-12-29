@@ -1,4 +1,4 @@
 /**
  * Brand names available to the catalog brand filter.
  */
-export const Brands = ['Forge', 'MightyCraft Hardware']
+export const Brands = ['MightyCraft Hardware', 'ForgeFlex Tools']
