@@ -28,7 +28,7 @@ test.describe('Filtering By Category', { tag: ['@sprint2']}, () => {
      * AC12 – Selecting a parent category
      * Verifies that choosing a parent category checks each of its child categories.
      */
-    test('AC12 – Selecting a parent category', async({homePageDisplayed, selectParentCategory}) =>{
+    test('AC12 – Selecting a parent category',{tag: ['@sprint3']}, async({homePageDisplayed, selectParentCategory}) =>{
 
         for(let i = 0; i < Object.keys(CategoryOptions).length; i++){
 

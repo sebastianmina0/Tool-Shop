@@ -34,7 +34,7 @@ test.describe('Pagination', { tag: ['@sprint2']}, () => {
      * Navigates to a randomly chosen page and verifies that its products differ
      * from those shown on the first page.
      */
-    test('AC4 – Page navigation', async({homePageDisplayed}) => {
+    test('AC4 – Page navigation',{tag: ['@sprint3']}, async({homePageDisplayed}) => {
 
         const productsFirstPage = await homePageDisplayed.getAllProductNames()
         const pages = await homePageDisplayed.paginationElement.getPaginationElement().

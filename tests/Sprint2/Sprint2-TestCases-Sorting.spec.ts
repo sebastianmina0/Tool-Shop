@@ -54,7 +54,7 @@ test.describe('Sorting', { tag: ['@sprint2']}, () => {
      *
      * @test {AC19 - Applying a sort}
      */
-    test('AC19 – Applying a sort', async({homePageDisplayed}) => {
+    test('AC19 – Applying a sort',{tag: ['@sprint3']}, async({homePageDisplayed}) => {
 
         const option = homePageDisplayed.getSortOptionValue()
         await expect(homePageDisplayed.sortOption.getSortOptionElement()).toBeVisible()

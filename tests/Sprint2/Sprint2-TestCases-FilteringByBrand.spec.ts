@@ -28,7 +28,7 @@ test.describe('Filtering By Brand', { tag: ['@sprint2']}, () => {
      * Verifies that selecting a brand limits the products and every page of
      * results to the selected brand.
      */
-    test('AC15 – Selecting a brand', async({homePageDisplayed, selectBrand}) => {
+    test('AC15 – Selecting a brand',{tag: ['@sprint3']}, async({homePageDisplayed, selectBrand}) => {
 
         const json = await homePageDisplayed.getProductsResponse(selectBrand)
         const pagination = homePageDisplayed.paginationElement.getPaginationElement()

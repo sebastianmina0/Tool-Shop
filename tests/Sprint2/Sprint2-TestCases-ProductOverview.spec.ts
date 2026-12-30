@@ -18,7 +18,7 @@ test.describe('Product Overview', { tag: ['@sprint2']}, () =>{
      * AC1 – Product grid is displayed
      * Verifies the catalog grid and the name, price, and image on each product card.
      */
-    test('AC1 – Product grid is displayed', async({homePageDisplayed}) => {
+    test('AC1 – Product grid is displayed',{tag: ['@sprint3']}, async({homePageDisplayed}) => {
 
         await expect(homePageDisplayed.productsGrid).toBeVisible()
         await homePageDisplayed.verifyProductCardInformation()

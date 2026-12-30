@@ -17,6 +17,11 @@ class ProductDetailPage{
     categoryBadge: Locator
     brandBadge: Locator
     relatedProducts: Locator
+    quantityField: Locator
+    quantityInput: Locator
+    minusButton: Locator
+    plusButton: Locator
+    addCartButton: Locator
     
     /**
      * Creates an instance of ProductDetailPage.
@@ -33,7 +38,11 @@ class ProductDetailPage{
         this.categoryBadge = this.page.locator('.badge.rounded-pill.bg-secondary.me-1').first()
         this.brandBadge = this.page.locator('.badge.rounded-pill.bg-secondary.me-1').last()
         this.relatedProducts = this.page.locator('a.card')
-
+        this.quantityField = this.page.locator('.input-group.quantity')
+        this.quantityInput = this.page.locator('#quantity-input')
+        this.minusButton = this.quantityField.locator('#btn-decrease-quantity')
+        this.plusButton = this.quantityField.locator('#btn-increase-quantity')
+        this.addCartButton = this.page.getByRole('button', {name: 'Add to cart '})
 
     }
 
@@ -117,6 +126,46 @@ class ProductDetailPage{
      */
     getRelatedProducts(): Locator {
         return this.relatedProducts
+    }
+
+    /**
+     * Returns the quantity control container.
+     */
+    getQuantityField(): Locator{
+
+        return this.quantityField
+    }
+
+    /**
+     * Returns the quantity input field.
+     */
+    getQuantityInput(): Locator{
+
+        return this.quantityInput
+    }
+
+    /**
+     * Returns the quantity-decrease button.
+     */
+    getMinusButton(): Locator{
+
+        return this.minusButton
+    }
+
+    /**
+     * Returns the quantity-increase button.
+     */
+    getPlusButton(): Locator{
+
+        return this.plusButton
+    }
+
+    /**
+     * Returns the Add to cart button.
+     */
+    getAddCartButton(): Locator{
+
+        return this.addCartButton
     }
 
 }

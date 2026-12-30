@@ -25,7 +25,7 @@ test.describe('Product Detail',{ tag: ['@sprint1', '@sprint2']}, () => {
      * AC1 – Product detail page is displayed
      * Verifies that the detail page displays the name of the selected product.
      */
-    test('AC1 – Product detail page is displayed', async ({productDetailPageDisplayed}) => {
+    test('AC1 – Product detail page is displayed',{tag: ['@sprint3']}, async ({productDetailPageDisplayed}) => {
         
         expect((await productDetailPageDisplayed.getProductName().textContent())?.trim()).toBe(name);
 
@@ -35,7 +35,7 @@ test.describe('Product Detail',{ tag: ['@sprint1', '@sprint2']}, () => {
      * AC2 – Product information shown
      * Verifies that the product image, name, price, description, category, and brand are visible.
      */
-    test('AC2 – Product information shown', async ({productDetailPageDisplayed}) => {
+    test('AC2 – Product information shown',{tag: ['@sprint3']}, async ({productDetailPageDisplayed}) => {
 
         await expect(productDetailPageDisplayed.getProductName()).toBeVisible()
         await expect(productDetailPageDisplayed.getProductPrice()).toBeVisible()
@@ -50,7 +50,7 @@ test.describe('Product Detail',{ tag: ['@sprint1', '@sprint2']}, () => {
      * AC3 – Related products
      * Verifies the information displayed for related products.
      */
-    test('AC3 – Related products', async ({productDetailPageDisplayed}) => {
+    test('AC3 – Related products',{tag: ['@sprint3']}, async ({productDetailPageDisplayed}) => {
 
         await productDetailPageDisplayed.verifyRelatedProductsInformation()
     })
