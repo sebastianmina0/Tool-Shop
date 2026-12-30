@@ -1,8 +1,12 @@
 import { Page, Locator, expect } from "@playwright/test"
 import PaginationElement from "./pageComponents/PaginationElement"
+import SortOption from "./pageComponents/SortOption"
+import CategoryFieldset from "./pageComponents/CategoryFieldset"
+import BrandFieldset from "./pageComponents/BrandFieldset"
 import { CategoryOptions } from "../utils/CategoryOptions"
 import { Brands } from "../utils/BrandOptions"
-import { SortOptions } from "../utils/SortOptions"
+import { SortOptionsValues } from "../utils/SortOptions"
+import { SortOptionsNames } from "../utils/SortOptions"
 import { faker } from "@faker-js/faker"
 
 
@@ -27,9 +31,9 @@ class HomePage{
     paginationElement: PaginationElement
     searchBox: Locator
     searchButton: Locator
-    sortOption: Locator
-    categoryFieldSet: Locator
-    brandFieldSet: Locator
+    sortOption: SortOption
+    categoryFieldSet: CategoryFieldset
+    brandFieldSet: BrandFieldset
 
     
     /**
@@ -51,9 +55,9 @@ class HomePage{
         this.paginationElement = new PaginationElement(page)
         this.searchBox = this.page.locator('#search-query')
         this.searchButton = this.page.getByRole('button', {name: 'Search'})
-        this.sortOption = this.page.locator('.form-select')
-        this.categoryFieldSet = this.page.locator('fieldset').first()
-        this.brandFieldSet = this.page.locator('fieldset').filter({ hasText: 'Brands' })
+        this.sortOption = new SortOption(page)
+        this.categoryFieldSet = new CategoryFieldset(page)
+        this.brandFieldSet = new BrandFieldset(page)
 
     }
 
@@ -200,9 +204,20 @@ class HomePage{
      * Selects a sort key at random from the configured sort options.
      * @returns The selected sort option value.
      */
-    getSortOption(): string{
+    getSortOptionValue(): string{
 
-        const options = SortOptions
+        const options = SortOptionsValues
+        const option = faker.helpers.arrayElement(options)
+        return option
+    }
+
+    /**
+     * Selects a sort label at random from the configured sort option names.
+     * @returns The selected sort option label.
+     */
+    getSortOptionName(): string{
+
+        const options = SortOptionsNames
         const option = faker.helpers.arrayElement(options)
         return option
     }

@@ -1,7 +1,9 @@
 import {Page, Locator} from '@playwright/test'
 
 /**
- * Page-object wrapper for the product listing's pagination controls.
+ * Page-component wrapper for the product listing pagination controls.
+ *
+ * @class PaginationElement
  */
 class PaginationElement{
 

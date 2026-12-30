@@ -8,7 +8,7 @@ import {test} from '../../utils/Fixture'
  *
  * @test Product Overview
  */
-test.describe('Product Overview', () => {
+test.describe('Product Overview',{ tag: ['@sprint1']}, () => {
 
     /**
      * Test Case: AC1 – Product overview is displayed

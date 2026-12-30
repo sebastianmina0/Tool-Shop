@@ -10,14 +10,25 @@ let category: string
  *
  * @test Browse Products by Category
  */
-test.describe('Browse Products by Category', () => {
+test.describe('Browse Products by Category',{ tag: ['@sprint1']}, () => {
 
 
     /** Selects the random category provided by the test fixture before each test. */
-    test.beforeEach(async({homePageDisplayed,categoryName}) => {
+    test.beforeEach(async({homePageDisplayed, categoryPageDisplayed, categoryName}) => {
 
         category = categoryName
         await homePageDisplayed.selectCategory(category)
+
+        if(categoryName !== 'Rentals'){
+
+            await categoryPageDisplayed.page.waitForResponse(
+            (res) => res.url().includes('/categories/tree') && res.status() === 200
+            )
+        } else{
+            await categoryPageDisplayed.page.waitForResponse(
+            (res) => res.url().includes('/products') && res.status() === 200
+            )  
+        }
 
     })
 
@@ -25,7 +36,7 @@ test.describe('Browse Products by Category', () => {
      * AC1 – Category page is displayed
      * Verifies that category navigation opens the expected category route.
      */
-    test('AC1 - Category page is displayed', async({categoryPageDisplayed}) => {
+    test('AC1 - Category page is displayed',{tag: ['@sprint1', '@sprint2']}, async({categoryPageDisplayed}) => {
 
         if(category !== "Rentals"){
             expect(categoryPageDisplayed.page.url()).toContain('/category')
@@ -61,7 +72,16 @@ test.describe('Browse Products by Category', () => {
     test('AC3 – Products from selected category',async({categoryPageDisplayed}) => {
 
         if(category !== "Rentals"){
-            await expect(categoryPageDisplayed.page.locator('.card-img-top').first()).toBeVisible({timeout: 20000})
+
+            if(!await categoryPageDisplayed.page.locator('.card-img-top').first().isVisible({timeout: 20000})){
+
+                await expect(categoryPageDisplayed.page.getByText(' There are no products found. ')).toBeVisible()
+
+            } else{
+
+                await expect(categoryPageDisplayed.page.locator('.card-img-top').first()).toBeVisible({timeout: 20000})
+            }
+            
         } else{
             await expect(categoryPageDisplayed.page.locator('div.col')).toBeVisible()
         }

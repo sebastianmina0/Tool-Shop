@@ -6,7 +6,7 @@ import { faker } from '@faker-js/faker';
  * Product listing checks for the second sprint.
  * Covers the catalog grid and navigation from a product card to its detail page.
  */
-test.describe('Product Overview', () =>{
+test.describe('Product Overview', { tag: ['@sprint2']}, () =>{
 
     /** Ensures each test starts on the catalog home page. */
     test.beforeEach( async({homePageDisplayed}) => {

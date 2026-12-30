@@ -5,9 +5,9 @@ import { CategoryOptions } from '../../utils/CategoryOptions';
 /**
  * Verifies the category filter, including parent/child selection behavior.
  */
-test.describe('Filtering By Category', () => {
+test.describe('Filtering By Category', { tag: ['@sprint2']}, () => {
 
-    /** Ensures each pagination test starts on the catalog home page. */
+    /** Ensures each category-filter test starts on the catalog home page. */
     test.beforeEach(async({homePageDisplayed}) => {
 
         await expect(homePageDisplayed.page).toHaveURL("https://practicesoftwaretesting.com")
@@ -20,7 +20,7 @@ test.describe('Filtering By Category', () => {
      */
     test('AC10 – Category filter is displayed & - AC11 – Hierarchical categories', async({homePageDisplayed}) => {
 
-        await expect(homePageDisplayed.categoryFieldSet).toBeVisible()
+        await expect(homePageDisplayed.categoryFieldSet.getCategoryFieldsetElement()).toBeVisible()
 
     })
 
@@ -36,7 +36,7 @@ test.describe('Filtering By Category', () => {
 
                 for(let j = 0; j < Object.values(CategoryOptions[selectParentCategory as keyof typeof CategoryOptions]).length; j++){
 
-                    await expect(homePageDisplayed.categoryFieldSet.getByText(CategoryOptions[selectParentCategory as keyof typeof CategoryOptions][j], {exact: true})).toBeChecked()
+                    await expect(homePageDisplayed.categoryFieldSet.getCategoryFieldsetElement().getByText(CategoryOptions[selectParentCategory as keyof typeof CategoryOptions][j], {exact: true})).toBeChecked()
                 }
             }
         }
@@ -54,11 +54,11 @@ test.describe('Filtering By Category', () => {
 
                 for(let j = 0; j < Object.values(CategoryOptions[selectParentCategory as keyof typeof CategoryOptions]).length; j++){
 
-                    await homePageDisplayed.categoryFieldSet.getByText(CategoryOptions[selectParentCategory as keyof typeof CategoryOptions][j], {exact: true}).click()
+                    await homePageDisplayed.categoryFieldSet.getCategoryFieldsetElement().getByText(CategoryOptions[selectParentCategory as keyof typeof CategoryOptions][j], {exact: true}).click()
                 }
             }
         }
-        await expect(homePageDisplayed.categoryFieldSet.getByText(selectParentCategory)).not.toBeChecked()
+        await expect(homePageDisplayed.categoryFieldSet.getCategoryFieldsetElement().getByText(selectParentCategory)).not.toBeChecked()
 
     })
 

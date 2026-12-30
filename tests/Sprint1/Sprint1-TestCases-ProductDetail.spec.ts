@@ -11,7 +11,7 @@ let name: string
  *
  * @test Product Detail
  */
-test.describe('Product Detail', () => {
+test.describe('Product Detail',{ tag: ['@sprint1', '@sprint2']}, () => {
 
     /** Opens the randomly selected product before each detail-page test. */
     test.beforeEach(async ({homePageDisplayed, productName}) =>{

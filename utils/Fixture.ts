@@ -101,10 +101,10 @@ export const test = base.extend<Fixtures>(
     /** Selects and applies a random parent category, then exposes its name. */
     selectParentCategory: async({homePageDisplayed}, use) =>
     {
-        await expect(homePageDisplayed.categoryFieldSet).toBeVisible()
+        await expect(homePageDisplayed.categoryFieldSet.getCategoryFieldsetElement()).toBeVisible()
         const parent = homePageDisplayed.getParentCategory()
 
-        await homePageDisplayed.categoryFieldSet.getByText(parent, {exact: true}).click()
+        await homePageDisplayed.categoryFieldSet.getCategoryFieldsetElement().getByText(parent, {exact: true}).click()
         await homePageDisplayed.page.waitForResponse(
             (response) => response.url().includes('/products') && response.status() === 200)
         await use(parent)
@@ -113,7 +113,7 @@ export const test = base.extend<Fixtures>(
     /** Selects a random brand and exposes its name without applying the filter. */
     selectBrand: async({homePageDisplayed}, use) =>
     {
-        await expect(homePageDisplayed.brandFieldSet).toBeVisible()
+        await expect(homePageDisplayed.brandFieldSet.getBrandFieldsetElement()).toBeVisible()
         const brand = homePageDisplayed.getBrand()
         await use(brand)
     }

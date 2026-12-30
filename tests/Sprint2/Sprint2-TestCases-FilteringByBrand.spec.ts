@@ -5,7 +5,7 @@ import { CategoryOptions } from '../../utils/CategoryOptions';
 /**
  * Verifies the brand filter and combinations of brand and category filters.
  */
-test.describe('Filtering By Brand', () => {
+test.describe('Filtering By Brand', { tag: ['@sprint2']}, () => {
 
     /** Ensures each brand-filter test starts on the catalog home page. */
     test.beforeEach(async({homePageDisplayed}) => {
@@ -20,7 +20,7 @@ test.describe('Filtering By Brand', () => {
      */
     test('AC14 – Brand filter is displayed', async({homePageDisplayed}) => {
 
-        await expect(homePageDisplayed.brandFieldSet).toBeVisible()
+        await expect(homePageDisplayed.brandFieldSet.getBrandFieldsetElement()).toBeVisible()
     })
 
     /**
@@ -35,7 +35,7 @@ test.describe('Filtering By Brand', () => {
 
         let totalPages: number = 1
 
-        await expect(homePageDisplayed.brandFieldSet.getByText(selectBrand, {exact: true})).toBeChecked()
+        await expect(homePageDisplayed.brandFieldSet.getBrandFieldsetElement().getByText(selectBrand, {exact: true})).toBeChecked()
 
         if(await pagination.isVisible()){
 
@@ -79,14 +79,14 @@ test.describe('Filtering By Brand', () => {
         const subCategory = homePageDisplayed.getSubCategory()
         const categoryResponse = page.waitForResponse(res => res.url().includes('/products') && res.status() === 200)
 
-        await homePageDisplayed.categoryFieldSet.getByText(subCategory, { exact: true }).click()
+        await homePageDisplayed.categoryFieldSet.getCategoryFieldsetElement().getByText(subCategory, { exact: true }).click()
         await categoryResponse
 
         const json = await homePageDisplayed.getProductsResponse(selectBrand)
 
         let totalPages: number = 1
 
-        await expect(homePageDisplayed.brandFieldSet.getByText(selectBrand, { exact: true })).toBeChecked()
+        await expect(homePageDisplayed.brandFieldSet.getBrandFieldsetElement().getByText(selectBrand, { exact: true })).toBeChecked()
 
         if (await pagination.isVisible()) {
 

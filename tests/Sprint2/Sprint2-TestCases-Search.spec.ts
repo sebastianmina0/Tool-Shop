@@ -6,7 +6,7 @@ import { CategoryOptions } from '../../utils/CategoryOptions';
  * Verifies catalog search visibility, matching results, and interaction with
  * existing catalog filters.
  */
-test.describe('Search', () => {
+test.describe('Search', { tag: ['@sprint2']}, () => {
 
     /** Ensures search tests start at the catalog home page. */
     test.beforeEach(async({homePageDisplayed}) => {
@@ -57,8 +57,12 @@ test.describe('Search', () => {
 
     })
 
-    /** Exercises search behavior after category, brand, and sort filters are set. */
-    test.describe(() =>{
+    /**
+     * Exercises search behavior after category, brand, and sort filters are set.
+     *
+     * @test Filtered search
+     */
+    test.describe('Filtered search', () =>{
 
         /** Applies a random category, brand, and sort selection before the test. */
         test.beforeEach(async({homePageDisplayed}) => {
@@ -66,11 +70,11 @@ test.describe('Search', () => {
             const parent = homePageDisplayed.getParentCategory()
             const subCategory = homePageDisplayed.getSubCategoryWithParent(parent)
             const brand = homePageDisplayed.getBrand()
-            const option = homePageDisplayed.getSortOption()
+            const option = homePageDisplayed.getSortOptionValue()
 
-            await homePageDisplayed.categoryFieldSet.getByText(subCategory, { exact: true }).click()
-            await homePageDisplayed.brandFieldSet.getByText(brand).click()
-            await homePageDisplayed.sortOption.selectOption(option)
+            await homePageDisplayed.categoryFieldSet.getCategoryFieldsetElement().getByText(subCategory, { exact: true }).click()
+            await homePageDisplayed.brandFieldSet.getBrandFieldsetElement().getByText(brand).click()
+            await homePageDisplayed.sortOption.getSortOptionElement().selectOption(option)
             await homePageDisplayed.page.waitForResponse(
             (response) => response.url().includes('/products') && response.status() === 200)
 

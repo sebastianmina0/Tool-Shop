@@ -10,7 +10,7 @@ import {test} from '../../utils/Fixture'
  *
  * @test Contact Form
  */
-test.describe('Contact Form', () => {
+test.describe('Contact Form', {tag: ['@sprint1', '@sprint2']}, () => {
 
     /** Opens the contact page before each form-related test. */
     test.beforeEach(async({homePageDisplayed}) => {

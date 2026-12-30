@@ -1,9 +1,13 @@
 import { Page, Locator} from "@playwright/test"
-import RatingBadge from "./pageComponents/RatingBadge"
+import CategoryFieldset from "./pageComponents/CategoryFieldset"
+import BrandFieldset from "./pageComponents/BrandFieldset"
+import PaginationElement from "./pageComponents/PaginationElement"
+import SortOption from "./pageComponents/SortOption"
+
 
 /**
  * CategoryPage class represents a category page in the application.
- * It provides access to the page title and its product rating badge component.
+ * It provides access to the page title and catalog filter components.
  *
  * @class CategoryPage
  * @constructor
@@ -12,18 +16,24 @@ class CategoryPage{
 
     page: Page
     title: Locator
-    ratingBadge: RatingBadge
+    categoryFieldset: CategoryFieldset
+    brandFieldset: BrandFieldset
+    paginationElement: PaginationElement
+    sortOption: SortOption
 
     /**
      * Creates an instance of CategoryPage.
-     * Initializes the page title locator and rating badge component.
+     * Initializes the page title locator and catalog filter components.
      * @param page The Playwright Page used to access the category page.
      */
     constructor(page: Page){
 
         this.page = page
         this.title = this.page.locator('[data-test="page-title"]')
-        this.ratingBadge = new RatingBadge(page)
+        this.sortOption = new SortOption(page)
+        this.categoryFieldset = new CategoryFieldset(page)
+        this.brandFieldset = new BrandFieldset(page)
+        this.paginationElement = new PaginationElement(page)
 
     }
 
@@ -35,5 +45,6 @@ class CategoryPage{
 
         return this.title.innerText()
     }
+
 }
 export default CategoryPage

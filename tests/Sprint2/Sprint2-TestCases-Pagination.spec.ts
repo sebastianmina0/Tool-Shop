@@ -5,7 +5,7 @@ import { faker } from '@faker-js/faker';
 /**
  * Checks that product-list pagination is visible and changes the displayed products.
  */
-test.describe('Pagination', () => {
+test.describe('Pagination', { tag: ['@sprint2']}, () => {
 
     /** Ensures each pagination test starts on the catalog home page. */
     test.beforeEach(async({homePageDisplayed}) => {
@@ -44,6 +44,10 @@ test.describe('Pagination', () => {
 
         await expect(homePageDisplayed.paginationElement.getPaginationElement()).toBeVisible()
         await homePageDisplayed.paginationElement.getPaginationElement().locator('li button').filter({hasText: newPage}).click()
+
+        await homePageDisplayed.page.waitForResponse(
+            (res) => res.url().includes('/products') && res.status() === 200
+        )
 
         const productsNextPage = await homePageDisplayed.getAllProductNames()
         expect(productsNextPage).not.toEqual(productsFirstPage)
